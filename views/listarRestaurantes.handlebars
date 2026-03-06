@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listar restaurantes</title>
+</head>
+
+<body>
+     <style>
+    body {
+        background-color: #f8d7d1;
+        font-family: Arial, sans-serif;
+        margin: 0;
+    }
+
+    header {
+        background-color: rgb(173, 65, 38);
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        max-width: 600px;
+        margin: 20px auto;
+    }
+
+    .item_lista {
+        background: white;
+        padding: 12px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid #e4b2ab;
+    }
+
+    .link_nome {
+        flex-grow: 1;
+        text-decoration: none;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .link_nome:hover {
+        color: rgb(173, 65, 38);
+    }
+
+    .botao_editar
+    {
+        padding: 6px 10px;
+        border-radius: 5px;
+        font-size: 0.9em;
+        text-decoration: none;
+        cursor: pointer;
+        margin-left: 8px;
+    }
+    .botao_excluir {
+         padding: 6px 10px;
+        border-radius: 5px;
+        font-size: 0.9em;
+        text-decoration: none;
+        cursor: pointer;
+        margin-left: 8px;
+    }
+
+    .botao_editar {
+        background-color: #e0aa3f;
+        color: white;
+    }
+
+    .botao_excluir {
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+    }
+
+    .form_excluir {
+        display: inline-block;
+        margin: 0;
+    }
+    .voltar a{
+         background-color: #b34b68;
+    text-decoration: none;
+    color: #ddd;
+     border-radius: 8px;
+  font-size: 1rem;
+  padding-left: 2%;
+  margin-left: 4%;
+    }
+</style>
+
+   <header><h1>Tela listar restaurantes</h1></header> 
+
+    <ul>
+        {{#each restaurantes}} <!-- para cada restaurante irá execultar a ação dentro do bloco -->
+        <li class="item_lista"> 
+            <a href="/restaurantes/{{id}}" class="link_nome">
+                {{nome}}
+            </a>
+
+             <a href="/restaurantes/{{id}}/editar" class="botao_editar">
+               editar
+            </a>
+      
+        <form action="/restaurantes/excluir/{{id}}" method="POST" style="display:inline;" class="form_excluir">
+            <button type="submit"  class="botao_excluir" onclick="return confirm('Confirma exclusão?')">
+                excluir
+            </button>
+        </form>
+    </li>
+{{/each}}
+</ul>
+<div class="voltar"> <a href="/">Voltar</a></div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhar usuario</title>
+</head>
+<body>
+     <style>  
+    body {
+        background-color: #f8d7d1;
+        font-family: Arial, sans-serif;
+        margin: 0;
+    }
+
+    header {
+        background-color: rgb(173, 65, 38);
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+    input {
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px #ddd;
+  font-size: 1rem;
+  background-color: #fff6f7;
+}
+button {
+  padding: 0.8rem;
+   background-color: #b4483a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    width: 300px;    
+    gap: 10px;       
+}
+
+
+a{
+    background-color: #b34b68;
+    text-decoration: none;
+    color: #ddd;
+     border-radius: 8px;
+  font-size: 1rem;
+  padding-left: 2%;
+  margin-left: 4%;
+}
+ </style>
+
+  <header> <h1>Detalhar usuario</h1></header> 
+
+   <p> Nome: {{usuario.nome}} </p>
+   <p> Idade: {{usuario.idade}} </p>
+   <p> CPF: {{usuario.CPF}} </p>
+
+<!--adicionado para exibir laergias da relação N:M-->
+   <p><strong>Alergias:</strong></p>
+
+   <ul>
+
+        {{#each usuario.Alergia}}
+
+            <li>{{nome}}</li>
+
+        {{else}}
+
+            <li>Sem alergias cadastradas</li>
+            
+        {{/each}}
+
+   </ul>
+
+    <a href="/usuarios">Voltar</a>
+</body>
+</html>
